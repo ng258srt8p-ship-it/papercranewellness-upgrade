@@ -1,0 +1,7 @@
+# Paper Crane Wellness — permissive crawl policy.
+# The site is a hash-routed SPA served as a single HTML document; there are
+# no private or non-public areas to disallow.
+User-agent: *
+Allow: /
+
+Sitemap: https://www.papercranewellness.com/sitemap.xml

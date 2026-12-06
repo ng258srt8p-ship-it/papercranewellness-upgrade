@@ -1,0 +1,67 @@
+<!doctype html>
+<!-- Custom 404 for Cloudflare Pages: served with a real 404 status for any
+     request that matches no asset and no _redirects rule. The site is
+     hash-routed, so every real route is either "/" or a /#/... fragment
+     (never sent to the server); legacy Squarespace paths are 301'd by
+     _redirects. Anything else genuinely does not exist. -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#24363A" />
+    <title>Page not found — Paper Crane Wellness</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <style>
+      /* Brand tokens mirror src/index.css (--color-paper/--color-navy/--color-sage*). */
+      :root {
+        --navy: #24363a;
+        --paper: #fbfaf6;
+        --sage: #6b7c54;
+        --sage-deep: #55643f;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--paper);
+        color: var(--navy);
+        font-family: ui-serif, Georgia, Cambria, "Times New Roman", serif;
+      }
+      main { max-width: 30rem; padding: 2.5rem 1.5rem; text-align: center; }
+      .code {
+        font-size: 3rem;
+        line-height: 1;
+        color: var(--sage);
+        letter-spacing: 0.12em;
+        margin-bottom: 1rem;
+      }
+      h1 { font-size: 1.5rem; font-weight: 500; margin: 0 0 0.75rem; }
+      p { line-height: 1.65; margin: 0 0 1.75rem; color: #4a5a5e; }
+      a.home {
+        display: inline-block;
+        padding: 0.65rem 1.5rem;
+        border-radius: 999px;
+        text-decoration: none;
+        background: var(--sage);
+        color: var(--paper);
+        letter-spacing: 0.02em;
+      }
+      a.home:hover { background: var(--sage-deep); }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="code" aria-hidden="true">404</div>
+      <h1>This page unfolded away</h1>
+      <p>
+        We couldn't find the page you were looking for. It may have been moved
+        or renamed when the site moved to its new address.
+      </p>
+      <a class="home" href="https://www.papercranewellness.com/">Back to the home page</a>
+    </main>
+  </body>
+</html>
