@@ -89,7 +89,7 @@ function BookingCard() {
           </div>
           <div>
             <p className="text-[0.7rem] tracking-[0.08em] text-mist/35 uppercase">Insurance</p>
-            <p className="mt-1">Cigna &amp; Aetna in-network</p>
+            <p className="mt-1">Cigna, Aetna, Tricare, BCBS, and UHC in-network</p>
           </div>
         </div>
       </div>

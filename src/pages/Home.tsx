@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { Link } from "../lib/router";
 import { img } from "../assets/images";
 import { CTA, Card, Eyebrow, Reveal, Shell, TextLink, WidgetButton } from "../components/ui";
-import { healing, press, specialties, testimonials } from "../data/site";
+import { healing, specialties, testimonials } from "../data/site";
 import { loadCmsContent } from "../lib/content";
 
 /** CMS-driven notice strip above the hero; hidden when no announcement is set. */
@@ -97,7 +97,7 @@ function Hero() {
           {/* Left column: text */}
           <div className="lg:col-span-7 lg:pt-4">
             <Reveal>
-              <Eyebrow>Mount Pleasant, SC &bull; Virtual across South Carolina</Eyebrow>
+              <Eyebrow>Counseling in Mount Pleasant, SC &bull; Virtual across South Carolina</Eyebrow>
             </Reveal>
 
             {/* Three-line lockup: tiered clamp keeps each authored line on one
@@ -117,7 +117,7 @@ function Hero() {
 
             <Reveal delay={270}>
               <p className="mt-8 max-w-xl text-[1.1rem] leading-[1.75] text-navy/65 pretty md:text-[1.2rem]">
-                It&apos;s like you&apos;re playing the same video game level over and over and over&hellip; And it&apos;s exhausting. Whether it&apos;s memories that ambush your peace, feeling like an outsider in everyday conversations, or constantly battling self-doubt and burnout &mdash; these aren&apos;t just minor annoyances.
+                It&apos;s like running in place &mdash; the same struggle, day after day. And it&apos;s exhausting. Whether it&apos;s memories that ambush your peace, feeling like an outsider in everyday conversations, or constantly battling self-doubt and burnout &mdash; these aren&apos;t just minor annoyances.
               </p>
             </Reveal>
 
@@ -128,7 +128,7 @@ function Hero() {
                   to="/specialties"
                   className="py-3 text-navy/60 hover:text-navy"
                 >
-                  Explore Specialties
+                  Explore Areas of Interest
                 </TextLink>
               </div>
             </Reveal>
@@ -137,24 +137,17 @@ function Hero() {
           {/* Right column: portrait */}
           <div className="relative lg:col-span-5">
             <Reveal delay={180} className="relative">
-              <div className="relative aspect-[4/5] overflow-hidden rounded-[6px] bg-mist shadow-2xl shadow-navy/10">
+              <div className="relative aspect-[5/4] overflow-hidden rounded-[6px] bg-mist shadow-2xl shadow-navy/10">
                 <img
-                  src={img.rebekah}
-                  alt="Rebekah P. Tozer, LISW-CP, founder of Paper Crane Wellness"
+                  src={img.office}
+                  alt="The Paper Crane Wellness therapy space in Mount Pleasant, SC"
                   className="h-full w-full object-cover object-center"
                   // Cap the drift at 2.5% of the image box — scale(1.06) only
                   // leaves ~3% bleed above/below, and an uncapped scrollY *
                   // 0.03 outran it on tall mobile heroes, exposing the bg-mist
-                  // container as a gray bar under the bottom gradient.
+                  // container as a gray bar.
                   style={{ transform: `translate3d(0, calc(min(${y * 0.03}px, 2.5%) * -1), 0) scale(1.06)` }}
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-navy/20 via-transparent to-transparent" />
-              </div>
-              <div className="absolute -bottom-6 -left-4 max-w-[14rem] rounded-[4px] border border-navy/10 bg-paper p-5 shadow-lg shadow-navy/8 md:-left-8">
-                <p className="display text-[0.95rem] leading-snug text-navy">Rebekah P. Tozer</p>
-                <p className="mt-1 text-[0.7rem] tracking-[0.06em] text-navy/50 uppercase">
-                  LISW-CP &bull; EMDR &bull; RYT-200
-                </p>
               </div>
             </Reveal>
           </div>
@@ -171,7 +164,7 @@ function ItDoesntHaveToBe() {
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <h2 className="display text-[clamp(2rem,4.4vw,3.4rem)] leading-[1.08] text-navy balance">
-              It doesn&apos;t have to be this way.
+              Life can be better.
             </h2>
           </div>
           <div className="lg:col-span-6 lg:col-start-7">
@@ -194,16 +187,13 @@ function WelcomeSection() {
       <Shell>
         <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-5">
-            <div className="relative aspect-[5/4] overflow-hidden rounded-[6px] bg-mist shadow-lg shadow-navy/8">
-              <img src={img.office} alt="The Paper Crane Wellness therapy space in Mount Pleasant, SC" className="h-full w-full object-cover" />
-            </div>
-          </div>
-          <div className="lg:col-span-6 lg:col-start-7">
             <h2 className="display text-[clamp(2rem,4.2vw,3.2rem)] leading-[1.08] text-navy balance">
               You&apos;re welcome here. And you&apos;re enough.
             </h2>
-            <p className="mt-6 max-w-lg text-[1.0625rem] leading-[1.8] text-navy/68 pretty">
-              In our sessions you&apos;ll find a space where you can relax completely and feel genuinely understood. With me, therapy isn&apos;t a sterile set of protocols; it&apos;s a dynamic, personal, level-up journey tailored to your specific needs.
+          </div>
+          <div className="lg:col-span-6 lg:col-start-7">
+            <p className="max-w-lg text-[1.0625rem] leading-[1.8] text-navy/68 pretty">
+              In our sessions you&apos;ll find a space where you can feel genuinely understood. I&apos;m Rebekah Tozer, the owner and therapist here. With me, therapy isn&apos;t a sterile set of protocols; it&apos;s a dynamic, personal journey tailored to your specific needs.
             </p>
             <p className="mt-5 max-w-lg text-[1.0625rem] leading-[1.8] text-navy/68 pretty">
               I&apos;m here with practical strategies designed to fit your life, not the other way around.
@@ -220,26 +210,32 @@ function WelcomeSection() {
   );
 }
 
+// Home-only "How can I help?" cards beyond the trauma specialty (client batch 2).
+const HELP_EXTRA = [
+  { to: "/individual", title: "Support for depression and anxiety", short: "If depression weighs on your days or anxiety keeps your mind racing, I use Cognitive Behavioral Therapy and Motivational Interviewing to help you loosen stuck patterns and find steadier footing." },
+  { to: "/individual", title: "Support through whatever life throws at you", short: "Transitions, losses, and hard seasons call for steady support. Together we navigate the challenges and changes in front of you, and build a life that feels like yours." },
+];
+
 function SpecialtiesSection() {
+  const helpCards = [
+    ...specialties.filter((s) => s.slug === "/trauma").map(({ slug, title, short }) => ({ to: slug, title, short })),
+    ...HELP_EXTRA,
+  ];
+
   return (
     <section className="border-y border-navy/10 bg-paper py-20 md:py-28">
       <Shell>
         <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
             <h2 className="display text-[clamp(2.2rem,5vw,3.8rem)] text-navy balance">
-              Three ways I can help.
+              How can I help?
             </h2>
-          </div>
-          <div className="lg:col-span-4 lg:col-start-9">
-            <p className="text-[0.9375rem] leading-relaxed text-navy/60 pretty">
-              Relief from trauma, feeling misunderstood, overwhelm, and addiction &mdash; through approaches that actually fit your life.
-            </p>
           </div>
         </div>
 
         <div className="mt-16 grid gap-6 md:grid-cols-3">
-          {specialties.map((s) => (
-            <Link key={s.slug} to={s.slug} className="block h-full">
+          {helpCards.map((s) => (
+            <Link key={s.to} to={s.to} className="block h-full">
               <Card className="flex h-full flex-col">
                 <div className="flex items-start justify-end">
                   <span className="grid h-9 w-9 place-items-center rounded-full border border-navy/10 text-navy/40 transition-[background-color,border-color,color] duration-300 group-hover:border-sage group-hover:bg-sage group-hover:text-mist">
@@ -258,40 +254,6 @@ function SpecialtiesSection() {
                 </span>
               </Card>
             </Link>
-          ))}
-        </div>
-      </Shell>
-    </section>
-  );
-}
-
-function Modalities() {
-  const items = [
-    { name: "EMDR", desc: "Like a really fancy vacuum cleaner, EMDR zaps away deep-seated traumas by mimicking the healing powers of REM sleep, quickly tidying up your mental clutter." },
-    { name: "Prolonged Exposure", desc: "Picture a training session for your nerves (minus all the sweat). You'll face your fears in slow motion, taming them over time until they're more nuisance than nightmare." },
-    { name: "Trauma-Informed Yoga", desc: "Think of this as a gentle, nurturing guide helping you to slowly unfurl from the tight grip of trauma, offering you peace and strength with every mindful movement." },
-  ];
-
-  return (
-    <section className="relative overflow-hidden bg-navy py-20 text-mist md:py-28">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -right-32 -bottom-32 h-[30rem] w-[30rem] rounded-full opacity-[0.1] blur-2xl"
-        style={{ background: "radial-gradient(circle,#6B7C54 0%,transparent 70%)" }}
-      />
-      <Shell className="relative">
-        <div className="max-w-2xl">
-          <h2 className="display text-[clamp(2.2rem,5vw,3.8rem)] balance">
-            A couple trauma-informed modalities I use.
-          </h2>
-        </div>
-
-        <div className="mt-14 grid gap-6 md:grid-cols-3">
-          {items.map((m) => (
-            <div key={m.name} className="h-full rounded-[4px] border border-white/10 p-8 transition-colors duration-300 hover:border-white/25 md:p-10">
-              <h3 className="display text-[1.6rem] text-mist">{m.name}</h3>
-              <p className="mt-5 text-[0.9375rem] leading-relaxed text-mist/65 pretty">{m.desc}</p>
-            </div>
           ))}
         </div>
       </Shell>
@@ -350,48 +312,18 @@ function MeetRebekah() {
   return (
     <section className="bg-paper py-20 md:py-28">
       <Shell>
-        <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
-          <div className="order-2 lg:order-1 lg:col-span-7">
-            <h2 className="display text-[clamp(2rem,4.4vw,3.4rem)] leading-[1.08] text-navy balance">
-              Hi! I&apos;m Rebekah
-            </h2>
-            <p className="mt-6 max-w-xl text-[1.0625rem] leading-[1.8] text-navy/70 pretty">
-              Harry Potter fan, podcast connoisseur, and therapist who&apos;s seen my own fair share of therapy. I&apos;ve done a lot of work to get where I am, figuring out how my own unique mind works as a member of the neurodivergent community.
-            </p>
-            <p className="mt-5 max-w-xl text-[1.0625rem] leading-[1.8] text-navy/70 pretty">
-              If I&apos;m able to connect well with those who feel a bit out of step with the mainstream, I come by it honestly &mdash; because that&apos;s the space I inhabit as well.
-            </p>
-            <div className="mt-9 flex flex-wrap gap-x-8 gap-y-4">
-              <TextLink to="/about" className="text-navy/70 hover:text-navy">
-                Full bio &amp; credentials
-              </TextLink>
-              <TextLink to="/contact" className="text-navy/70 hover:text-navy">
-                Book a free consultation
-              </TextLink>
-            </div>
+        <div className="mx-auto max-w-2xl text-center">
+          <p className="text-[1.0625rem] leading-[1.8] text-navy/70 pretty">
+            If I&apos;m able to connect well with those who feel a bit out of step with the mainstream, I come by it honestly &mdash; because that&apos;s the space I inhabit as well.
+          </p>
+          <div className="mt-9 flex flex-wrap justify-center gap-x-8 gap-y-4">
+            <TextLink to="/about" className="text-navy/70 hover:text-navy">
+              About Rebekah
+            </TextLink>
+            <TextLink to="/contact" className="text-navy/70 hover:text-navy">
+              Book a free consultation
+            </TextLink>
           </div>
-          <div className="order-1 lg:order-2 lg:col-span-4 lg:col-start-9">
-            <div className="relative aspect-[3/4] overflow-hidden rounded-[6px] bg-mist shadow-lg shadow-navy/10">
-              <img src={img.portrait} alt="Rebekah Tozer, LISW-CP" className="h-full w-full object-cover" />
-            </div>
-          </div>
-        </div>
-      </Shell>
-    </section>
-  );
-}
-
-function PressStrip() {
-  return (
-    <section className="border-y border-navy/10 bg-mist/60 py-14 md:py-20">
-      <Shell>
-        <p className="mb-8 text-center"><Eyebrow center tone="muted">As seen on</Eyebrow></p>
-        <div className="flex flex-wrap items-center justify-center gap-x-12 gap-y-5">
-          {press.map((p) => (
-            <span key={p.outlet} className="display text-[clamp(1rem,2vw,1.5rem)] text-navy/55 transition-colors duration-300 hover:text-navy">
-              {p.outlet}
-            </span>
-          ))}
         </div>
       </Shell>
     </section>
@@ -403,11 +335,9 @@ export default function Home() {
     <>
       <AnnouncementBar />
       <Hero />
-      <PressStrip />
       <ItDoesntHaveToBe />
       <WelcomeSection />
       <SpecialtiesSection />
-      <Modalities />
       <HealingLooks />
       <Testimonials />
       <MeetRebekah />

@@ -310,8 +310,8 @@ export function Accordion({ items }: { items: { q: string; a: string }[] }) {
 }
 
 export function CTA({
-  title = "Things don\u2019t have to stay this way forever.",
-  body = "A free 15-minute consultation is the simplest first step. No pressure, no paperwork \u2014 just a conversation about what you\u2019re going through and whether we\u2019re a good fit.",
+  title = "You don't have to do this alone.",
+  body = "A free 15-minute consultation is the simplest first step. No pressure \u2014 just a conversation about what you\u2019re going through and whether we\u2019re a good fit.",
 }: {
   title?: string;
   body?: string;

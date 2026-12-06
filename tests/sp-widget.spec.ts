@@ -7,6 +7,12 @@ import { test, expect, Page } from "@playwright/test";
  * hidden autobind anchors, modal open/close from every CTA, brand styling,
  * scroll-state restoration, and mobile behavior. Runs against the live SP
  * production widget (network required).
+ *
+ * Click-gating note: since the compliance change, the SP script is injected
+ * only on the first booking/contact CTA click (zero third-party requests on
+ * page load). Tests therefore trigger injection with a real CTA click and let
+ * the modal-overlay assertions (20s timeouts) cover script load, instead of
+ * waiting for the script after a bare page load.
  */
 
 const SP_SCOPE_ID = "ef573a05-79ef-46ab-9b18-d5c65a183d97";
@@ -86,7 +92,6 @@ async function collectSiteErrors(page: Page) {
 test.describe("Widget host", () => {
   test("hidden host contains both SP widget anchors with exact production attributes", async ({ page }) => {
     await page.goto("/");
-    await waitForSp(page);
 
     const oar = page.locator('#sp-widget-host a.spwidget-button[data-spwidget-type="OAR"]');
     const contact = page.locator('#sp-widget-host a.spwidget-button[data-spwidget-type="Contact form"]');
@@ -116,6 +121,9 @@ test.describe("Widget host", () => {
   test("SP script does not produce console errors or page errors in site code", async ({ page }) => {
     const getErrors = await collectSiteErrors(page);
     await page.goto("/");
+    // The SP script is click-gated (compliance): trigger injection via a real
+    // CTA click so the script actually loads and can be checked for errors.
+    await page.locator('main a:has-text("Book a Free Consult")').first().click();
     await waitForSp(page);
     await page.waitForTimeout(1500); // allow any async noise to surface
     expect(await getErrors()).toEqual([]);
@@ -129,7 +137,6 @@ test.describe("Booking modal — desktop", () => {
   test.beforeEach(async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/");
-    await waitForSp(page);
   });
 
   test("hero Book a Free Consult opens the SP modal without navigating", async ({ page }) => {
@@ -151,11 +158,12 @@ test.describe("Booking modal — desktop", () => {
     await closeModal(page);
   });
 
-  test("footer Book button opens the modal", async ({ page }) => {
-    await page.locator('footer a:has-text("Book a Free Consultation")').scrollIntoViewIfNeeded();
-    await page.locator('footer a:has-text("Book a Free Consultation")').click();
-    await expect(page.locator(".spwidget--overlay")).toBeVisible({ timeout: 20_000 });
-    await closeModal(page);
+  // Updated for the client QA sweep: change 12 removed the footer booking CTA
+  // (the crane-mark column). The footer now renders no booking button, so this
+  // regression test asserts its absence instead of opening a modal from it.
+  test("footer no longer renders a booking CTA (removed in client QA sweep)", async ({ page }) => {
+    await expect(page.locator("footer")).toBeAttached();
+    await expect(page.locator('footer a:has-text("Book a Free Consultation")')).toHaveCount(0);
   });
 });
 
@@ -166,7 +174,6 @@ test.describe("Contact page", () => {
   test.beforeEach(async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/#/contact");
-    await waitForSp(page);
   });
 
   test("contact page shows the brand-styled SP Contact button", async ({ page }) => {
@@ -207,7 +214,6 @@ test.describe("Modal lifecycle", () => {
   test("modal close restores scroll state (clean close)", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/");
-    await waitForSp(page);
 
     const before = await bodyScrollState(page);
     await page.locator('main a:has-text("Book a Free Consult")').first().click();
@@ -222,7 +228,6 @@ test.describe("Modal lifecycle", () => {
   test("modal can be reopened after closing", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/");
-    await waitForSp(page);
 
     await page.locator('main a:has-text("Book a Free Consult")').first().click();
     await expect(page.locator(".spwidget--overlay")).toBeVisible({ timeout: 20_000 });
@@ -242,7 +247,6 @@ test.describe("Mobile (375x812)", () => {
 
   test("drawer booking button opens the modal", async ({ page }) => {
     await page.goto("/");
-    await waitForSp(page);
 
     await page.locator('button[aria-label*="menu" i]').first().click();
     const urlBefore = page.url();
@@ -254,7 +258,6 @@ test.describe("Mobile (375x812)", () => {
 
   test("modal close restores scroll state on mobile", async ({ page }) => {
     await page.goto("/");
-    await waitForSp(page);
 
     const before = await bodyScrollState(page);
     await page.locator('main a:has-text("Book a Free Consult")').first().click();

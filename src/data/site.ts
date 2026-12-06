@@ -2,20 +2,20 @@ export const site = {
   name: "Paper Crane Wellness",
   tagline: "Things don't have to stay this way forever.",
   url: "https://papercranewellness.com",
-  email: "rebekah@papercranewellness.com",
+  email: "concierge@papercranewellness.com",
   phone: "(843) 555-0148",
   phoneHref: "tel:+18435550148",
   booking: "https://papercranewellness.clientsecure.me",
-  address: "1007 Johnnie Dodds Blvd, Suite #129, Mount Pleasant, SC 29464",
+  address: "1007 Johnnie Dodds Blvd, Suite #106, Mount Pleasant, SC 29464",
   virtual: "Virtual therapy anywhere in South Carolina; in-person therapy in Mount Pleasant.",
   hours: "Mon\u2013Fri by appointment",
-  insurance: "In-network with Cigna and Aetna. Superbills available for out-of-network reimbursement.",
+  insurance: "In-network with Cigna, Aetna, Tricare, BCBS, and UHC. Superbills available for out-of-network reimbursement.",
 };
 
 export const nav: { label: string; to: string; children?: { label: string; to: string; note: string }[] }[] = [
   { label: "About", to: "/about" },
   {
-    label: "Specialties",
+    label: "Areas of Interest",
     to: "/specialties",
     children: [
       { label: "Trauma, PTSD & EMDR", to: "/trauma", note: "EMDR, Prolonged Exposure, Trauma-Informed Yoga" },
@@ -31,8 +31,8 @@ export const specialties = [
   {
     slug: "/trauma",
     n: "01",
-    title: "Trauma, PTSD, EMDR & Prolonged Exposure",
-    short: "If trauma has you feeling stuck or PTSD has taken the wheel, I use EMDR, Prolonged Exposure Therapy, and Trauma-Informed Yoga to help you reclaim your life, step by step.",
+    title: "Trauma and PTSD treatment",
+    short: "If trauma has you feeling stuck or PTSD has taken the wheel, I use EMDR, Prolonged Exposure Therapy, and Cognitive Processing Therapy to help you reclaim your life, step by step.",
     quote: "I can sit with you and I can be an anchor. I can also be an arrow to help you find some relief and lightness. Nothing is too scary or too much.",
     intro: "Trauma casts a long shadow. Maybe something from your past still hangs over you like a dark cloud. It could be the sharp pain from obvious traumas like abuse or assault, the nuanced sting of relationship or job loss, or the dull ache from being constantly put down or pushed aside. These experiences stick around, heavy and hidden.",
     vision: "Envision your emotions as waves you ride, not torrents that drag you under. Picture yourself feeling calm and present, not on edge waiting for the next trigger. Therapy can help you sleep soundly, finally free from the relentless replay of anxious thoughts.",
@@ -119,11 +119,11 @@ export const faqs = [
   },
   {
     q: "Do you accept insurance?",
-    a: "Yes. I am in network with Cigna and Aetna. I can provide you with a superbill to submit to your insurance company for possible reimbursement.",
+    a: "Yes. I am in network with Cigna, Aetna, Tricare, BCBS, and UHC. I can provide you with a superbill to submit to your insurance company for possible reimbursement.",
   },
   {
     q: "Where is the office?",
-    a: "1007 Johnnie Dodds Blvd. Suite #129, Mount Pleasant, SC 29464.",
+    a: "1007 Johnnie Dodds Blvd. Suite #106, Mount Pleasant, SC 29464.",
   },
 ];
 
@@ -145,7 +145,7 @@ export const testimonials = [
 export const endorsements = [
   {
     text: "Rebekah is an exceptional therapist. Her unwavering dedication to evidence-based approaches and her compassionate demeanor create a safe and supportive environment for clients to explore and heal from traumatic experiences.",
-    from: "Professional Endorsement",
+    from: "Melissa Milanak \u2014 Professional Endorsement",
   },
   {
     text: "Rebekah is a therapist who blends empathy, intellect, and creativity to meet each of her clients wherever they are. Beyond her impressive clinical skill set, Rebekah is kind and affirming with a talent for helping clients to feel truly understood.",
@@ -154,10 +154,9 @@ export const endorsements = [
 ];
 
 export const credentials = [
-  ["LISW-CP", "Licensed Independent Social Worker \u2014 Clinical Practice"],
+  ["LISW-CP/S", "Licensed Independent Social Worker \u2014 Clinical Practice"],
   ["MSW", "University of South Carolina \u2014 Master of Social Work"],
   ["BA", "Boston University \u2014 Anthropology & Religion"],
-  ["EMDR", "EMDR Humanitarian Assistance Program"],
   ["RYT-200", "Trauma-Informed Yoga Teacher"],
 ];
 
@@ -171,7 +170,8 @@ export const healing = [
 ];
 
 export const funFacts = [
-  { q: "Favorite Game of Thrones house?", a: "House Martell \u2014 unbowed, unbent, unbroken." },
+  { q: "Game of Thrones House", a: "House Martell \u2014 unbowed, unbent, unbroken." },
   { q: "Favorite kind of cheese?", a: "The kind that is given to me!" },
   { q: "Which superpower?", a: "Teleportation, no question \u2014 never deal with Charleston traffic again." },
+  { q: "Favorite animal?", a: "Gorillas, the gentle giants." },
 ];

@@ -28,7 +28,7 @@ export default function FAQ() {
           </>
         }
         lede="Everything you might want to know before booking your first session."
-        meta={["Free 15-minute consultation", "In-network with Cigna & Aetna", "Mount Pleasant, SC & virtual"]}
+        meta={["Free 15-minute consultation", "In-network with Cigna, Aetna, Tricare, BCBS, and UHC", "Mount Pleasant, SC & virtual"]}
       />
 
       <section className="bg-paper py-20 md:py-28">

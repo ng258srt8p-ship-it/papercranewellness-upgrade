@@ -33,7 +33,7 @@ const descriptions: Record<string, string> = {
   "/trauma": "Trauma, PTSD & EMDR therapy in South Carolina. EMDR, Prolonged Exposure Therapy, and Trauma-Informed Yoga to help you reclaim your life, step by step.",
   "/neurodivergent": "Neurodivergent affirming therapy for adults in South Carolina. Embrace your quirks \u2014 practical, affirming support for ADHD, autism, and everything in between.",
   "/individual": "Individual therapy for adults in South Carolina. One-on-one support for trauma, anxiety, depression, and life's challenges \u2014 virtual or in-person in Mount Pleasant.",
-  "/faq": "FAQs about therapy at Paper Crane Wellness: EMDR, insurance (Cigna & Aetna), treatment length, where to find the office, and more.",
+  "/faq": "FAQs about therapy at Paper Crane Wellness: EMDR, insurance (Cigna, Aetna, Tricare, BCBS, and UHC), treatment length, where to find the office, and more.",
   "/contact": "Contact Paper Crane Wellness to book a free 15-minute consultation. Virtual therapy anywhere in South Carolina; in-person in Mount Pleasant.",
   "/privacy": "How Paper Crane Wellness protects your privacy: no trackers, no ad pixels, no analytics — the booking widget loads only when you click it.",
 };

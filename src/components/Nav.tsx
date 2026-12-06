@@ -147,7 +147,7 @@ export default function Nav() {
             ))}
           </nav>
           <div className="mt-6 flex flex-col">
-            <p className="eyebrow mb-1 text-navy/40">Specialties</p>
+            <p className="eyebrow mb-1 text-navy/40">Areas of Interest</p>
             {nav[1].children?.map((c) => (
               <Link
                 key={c.to}
