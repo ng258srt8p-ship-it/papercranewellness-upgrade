@@ -8,6 +8,18 @@ The new site is already built and live at `papercranewellness.pages.dev`. To put
 
 ---
 
+## ✅ Status update — December 6, 2026: the switch is done
+
+The nameservers were moved to Cloudflare, and the new site is **live on your real address**:
+
+- **Website:** https://papercranewellness.com (and the `www.` version) now serves the new privacy-compliant site, with a valid HTTPS certificate (auto-renewed). Old links like `/faq.html` forward automatically to the matching new page.
+- **Email:** untouched and working. Your Google Workspace mail records were carried over exactly and verified after the switch — `rebekah@papercranewellness.com` keeps sending and receiving as before.
+- **What's left for you:** item 3 below (remove the Facebook Pixel / Google tag from the old Squarespace site, if it's still live there), and cancelling Squarespace after the 1–2 week safety window. Nothing else is needed — everything on the Cloudflare side is done and verified.
+
+The rest of this document is the original instructions, kept for reference.
+
+---
+
 ## What I need from you — 3 items
 
 ### 1. Confirm the domain + your email for Cloudflare

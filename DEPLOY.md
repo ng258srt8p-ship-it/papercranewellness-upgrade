@@ -177,12 +177,34 @@ Create it once (dashboard only — it cannot be minted via API/CLI):
 | Environment | URL |
 |-------------|-----|
 | Production (Pages) | https://papercranewellness.pages.dev |
-| Custom domain | https://www.papercranewellness.com (pending DNS switchover from the legacy Squarespace/AWS site) |
+| Custom domain (apex) | https://papercranewellness.com — **live since 2026-12-06** |
+| Custom domain (www) | https://www.papercranewellness.com — **live since 2026-12-06** |
 | Preview deployments | https://\<deployment-id\>.papercranewellness.pages.dev |
 
-Custom domain: add `www.papercranewellness.com` in the Pages project
-(**Custom domains** tab); Cloudflare provisions the certificate automatically.
-Routing is hash-based, so no rewrite rules are needed on any host.
+### Custom domains (live since 2026-12-06)
+
+Both `papercranewellness.com` (apex) and `www.papercranewellness.com` are
+attached to the Pages project; Cloudflare provisions the certificates
+automatically (Google Trust Services, ~90-day lifetimes, renewed by Pages).
+Routing is hash-based, so no rewrite rules are needed on any host. Legacy
+file URLs 301-redirect to the matching hash routes (e.g.
+`/faq.html` → `https://papercranewellness.com/#/faq`).
+
+The zone's nameservers were moved off Squarespace to Cloudflare on
+2026-12-06 (`amy.ns.cloudflare.com` + `dakota.ns.cloudflare.com`).
+DNS record inventory for the zone:
+
+| Type | Name | Value | Proxy |
+|------|------|-------|-------|
+| CNAME | `papercranewellness.com` (apex) | `papercranewellness.pages.dev` | Proxied (Cloudflare flattens the apex CNAME to A records — a `CNAME` query on the apex returning NODATA is expected) |
+| CNAME | `www.papercranewellness.com` | `papercranewellness.pages.dev` | Proxied |
+| MX ×5 | `papercranewellness.com` | Google Workspace (`aspmx.l.google.com` prio 1, `alt1/alt2` prio 5, `alt3/alt4` prio 10) | — |
+| TXT | `papercranewellness.com` | `google-site-verification=…` (see zone) | — |
+| TXT | `papercranewellness.com` | `v=spf1 include:_spf.google.com ~all` (SPF) | — |
+
+Do not delete or retype the MX/TXT records — they carry the client's
+Google Workspace email. Email was verified unaffected by the cutover
+(all 5 MX records answer authoritatively from the Cloudflare nameservers).
 
 ## Troubleshooting
 
@@ -215,3 +237,25 @@ Routing is hash-based, so no rewrite rules are needed on any host.
    (see the "To update scope/app IDs" note in `README.md`).
 3. SP's own console noise (render-mode rehydrate warnings) is expected and
    filtered — only site-origin errors should fail the suite.
+
+### Custom domain stuck on "CNAME record not set"
+
+Learned during the 2026-12-06 cutover:
+
+1. **A stale attachment caches the error.** If a domain was attached
+   *before* its CNAME existed in the zone, Pages can keep reporting
+   "CNAME record not set" forever even after the record is added. Fix:
+   delete the attachment and re-add it. Note the API endpoint takes the
+   **hostname**, not the attachment UUID:
+   `DELETE /accounts/<account>/pages/projects/<project>/domains/<hostname>`.
+2. **The zone must be Active before validation finishes.** After a
+   nameserver switch the zone can stay `pending` for 1–3 hours (this
+   cutover: ~2h48m) while the site already resolves via the Cloudflare
+   nameservers. Validation completed within ~10 minutes of the zone
+   going active.
+3. **Validate DNS-only, then proxy.** Attach with the CNAMEs set to
+   DNS-only; once the domain shows `active`, flip `proxied` on (PATCH the
+   DNS record). Enabling the proxy before validation can re-trigger
+   "CNAME record not set".
+4. The attachment's real error lives in `verification_data.error_message`
+   (a string), not an `errors` list — check that field when debugging.
