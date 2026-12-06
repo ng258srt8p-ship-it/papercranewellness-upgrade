@@ -1,0 +1,49 @@
+# Legacy Squarespace URLs -> new hash routes (papercranewellness.com cutover).
+# Old site paths (no .html suffix) with trailing-slash and .html variants.
+# No rule for "/" — the SPA already serves the home route.
+
+# Direct equivalents
+/about                                /#/about                301
+/about/                               /#/about                301
+/about.html                           /#/about                301
+/contact                              /#/contact              301
+/contact/                             /#/contact              301
+/contact.html                         /#/contact              301
+/faq                                  /#/faq                  301
+/faq/                                 /#/faq                  301
+/faq.html                             /#/faq                  301
+/individual-therapy-for-adults        /#/individual           301
+/individual-therapy-for-adults/       /#/individual           301
+/individual-therapy-for-adults.html   /#/individual           301
+/neurodivergent-affirming-therapy     /#/neurodivergent       301
+/neurodivergent-affirming-therapy/    /#/neurodivergent       301
+/neurodivergent-affirming-therapy.html /#/neurodivergent      301
+/trauma-ptsd-emdr-and-prolonged-exposure-therapy /#/trauma    301
+/trauma-ptsd-emdr-and-prolonged-exposure-therapy/ /#/trauma   301
+/trauma-ptsd-emdr-and-prolonged-exposure-therapy.html /#/trauma 301
+
+# Renamed on the new site
+/types-of-therapy                     /#/specialties          301
+/types-of-therapy/                    /#/specialties          301
+/types-of-therapy.html                /#/specialties          301
+
+# Legal pages -> closest new page (/privacy is the only legal page)
+/privacy-policy                       /#/privacy              301
+/privacy-policy/                      /#/privacy              301
+/privacy-policy.html                  /#/privacy              301
+/cookies-policy                       /#/privacy              301
+/cookies-policy/                      /#/privacy              301
+/cookies-policy.html                  /#/privacy              301
+/acceptable-use-policy                /#/privacy              301
+/acceptable-use-policy/               /#/privacy              301
+/acceptable-use-policy.html           /#/privacy              301
+
+# Billing/insurance topic -> FAQ covers insurance; No Surprises Act notice itself retired
+/no-surprises-act                     /#/faq                  301
+/no-surprises-act/                    /#/faq                  301
+/no-surprises-act.html                /#/faq                  301
+
+# Blog has no equivalent on the new site -> home
+/blog                                 /#/                     301
+/blog/                                /#/                     301
+/blog.html                            /#/                     301
