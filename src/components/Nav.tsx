@@ -48,7 +48,14 @@ export default function Nav() {
       >
         <div className="mx-auto flex w-full max-w-[1320px] items-center justify-between px-6 py-4 md:px-10 lg:px-14">
           <Link to="/" className="text-navy transition-opacity duration-300 hover:opacity-70" ariaLabel="Paper Crane Wellness home">
-            <Wordmark markClass={cn("transition-[height,width] duration-700", scrolled ? "h-7 w-7" : "h-9 w-9")} />
+            {/* Lockup is 4030.1x1194 (ratio 3.3753): 56px tall -> 189px wide,
+                and the scrolled state condenses proportionally (44px -> 148.5px). */}
+            <Wordmark
+              className={cn(
+                "transition-[height,width] duration-700",
+                scrolled ? "h-11 w-[148.5px]" : "h-14 w-[189px]",
+              )}
+            />
           </Link>
 
           <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary">
@@ -129,7 +136,7 @@ export default function Nav() {
           open ? "visible pointer-events-auto opacity-100" : "invisible pointer-events-none opacity-0",
         )}
       >
-        <div className="flex h-full flex-col overflow-y-auto px-6 pt-24 pb-12">
+        <div className="flex h-full flex-col overflow-y-auto px-6 pt-28 pb-12">
           <nav className="flex flex-col" aria-label="Mobile">
             {[{ label: "Home", to: "/" }, ...nav].map((item, i) => (
               <div key={item.to} className="border-b border-navy/8">
