@@ -14,7 +14,7 @@ import Privacy from "./pages/Privacy";
 import Admin from "./pages/Admin";
 
 const titles: Record<string, string> = {
-  "/": "Paper Crane Wellness \u2014 Trauma Therapy in South Carolina",
+  "/": "Paper Crane Wellness \u2014 Therapy in Mount Pleasant, SC",
   "/about": "About Rebekah Tozer, LISW-CP \u2014 Paper Crane Wellness",
   "/specialties": "Specialties \u2014 Paper Crane Wellness",
   "/trauma": "Trauma, PTSD & EMDR Therapy \u2014 Paper Crane Wellness",
@@ -27,7 +27,7 @@ const titles: Record<string, string> = {
 };
 
 const descriptions: Record<string, string> = {
-  "/": "Paper Crane Wellness \u2014 Trauma therapy in South Carolina with Rebekah P. Tozer, LISW-CP. EMDR, Prolonged Exposure, Neurodivergent Affirming Therapy, and Individual Therapy for Adults. Virtual across SC; in-person in Mount Pleasant.",
+  "/": "Therapy in Mount Pleasant, SC with Rebekah P. Tozer, LISW-CP. EMDR, Prolonged Exposure, Neurodivergent Affirming Therapy, and Individual Therapy for Adults. Virtual across SC; in-person in Mount Pleasant.",
   "/about": "Meet Rebekah P. Tozer, LISW-CP \u2014 licensed clinical social worker providing trauma therapy, EMDR, and neurodivergent affirming care in South Carolina.",
   "/specialties": "Therapy specialties at Paper Crane Wellness: trauma, PTSD, EMDR & Prolonged Exposure; neurodivergent affirming care; and individual therapy for adults.",
   "/trauma": "Trauma, PTSD & EMDR therapy in South Carolina. EMDR, Prolonged Exposure Therapy, and Trauma-Informed Yoga to help you reclaim your life, step by step.",

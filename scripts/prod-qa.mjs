@@ -37,7 +37,7 @@ const OUT = path.resolve(import.meta.dirname, "..", "audit-evidence", "prod");
 mkdirSync(OUT, { recursive: true });
 
 const ROUTES = [
-  ["/", "home", "Paper Crane Wellness \u2014 Trauma Therapy in South Carolina"],
+  ["/", "home", "Paper Crane Wellness \u2014 Therapy in Mount Pleasant, SC"],
   ["/about", "about", "About Rebekah Tozer, LISW-CP \u2014 Paper Crane Wellness"],
   ["/specialties", "specialties", "Specialties \u2014 Paper Crane Wellness"],
   ["/trauma", "trauma", "Trauma, PTSD & EMDR Therapy \u2014 Paper Crane Wellness"],
